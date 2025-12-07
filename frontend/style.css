@@ -1,0 +1,227 @@
+/* =============================
+   style.css — Modern UI
+   ============================= */
+
+/* Wallpaper Background */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: url('https://images.unsplash.com/photo-1503264116251-35a269479413') center/cover fixed no-repeat;
+  animation: slowMove 30s infinite alternate ease-in-out;
+}
+
+@keyframes slowMove {
+  from { background-position: center top; }
+  to { background-position: center bottom; }
+}
+
+/* Glass Container */
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 25px;
+  color: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Headings */
+h1, h2 {
+  text-shadow: 0 3px 15px rgba(0,0,0,0.35);
+  letter-spacing: 1px;
+}
+
+/* Card Forms */
+.card {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  margin-bottom: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.card input,
+.card select {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.25);
+  color: white;
+  font-size: 15px;
+}
+
+/* Neon Buttons */
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6d5dfc, #46caff);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* Animated Table */
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.18);
+  color: white;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.styled-table th {
+  background: rgba(255,255,255,0.28);
+  padding: 12px;
+}
+
+.styled-table td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.styled-table tbody tr {
+  transition: 0.25s;
+}
+
+.styled-table tbody tr:hover {
+  background: rgba(255,255,255,0.22);
+  transform: scale(1.01);
+}
+
+/* Sidebar Navigation */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 100vh;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px);
+  padding-top: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar a {
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  transition: 0.25s;
+}
+
+.sidebar a:hover {
+  transform: translateX(10px);
+  color: #46caff;
+}
+
+
+/* =============================
+   app.js — Smooth UI Version
+   ============================= */
+
+// Add fade animation on dynamic rows
+function fadeInRow(row) {
+  row.style.opacity = 0;
+  setTimeout(() => (row.style.transition = "0.4s", row.style.opacity = 1), 10);
+}
+
+// Override loadStudents to include animation
+async function loadStudents() {
+  const res = await fetch(`${API_URL}/students`);
+  studentsCache = await res.json();
+
+  const tbody = document.querySelector('#studentsTable tbody');
+  tbody.innerHTML = '';
+
+  studentsCache.forEach(s => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${s.id}</td>
+      <td>${s.name}</td>
+      <td>${s.age}</td>
+      <td>${s.student_class}</td>
+      <td>${s.roll_number}</td>
+      <td>${s.course}</td>
+      <td>${s.email}</td>
+      <td><button onclick="deleteStudent(${s.id})">Delete</button></td>
+    `;
+    tbody.appendChild(row);
+    fadeInRow(row);
+  });
+
+  populateStudentDropdown();
+}
+
+// Same animation applied to grades + attendance
+async function loadGrades() {
+  const res = await fetch(`${API_URL}/grades`);
+  const grades = await res.json();
+  const tbody = document.querySelector('#gradesTable tbody');
+  tbody.innerHTML = '';
+
+  grades.forEach(g => {
+    const student = studentsCache.find(s => s.id === g.student_id);
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${g.id}</td>
+      <td>${student ? student.name : g.student_id}</td>
+      <td>${g.course}</td>
+      <td>${g.marks}</td>`;
+    tbody.appendChild(row);
+    fadeInRow(row);
+  });
+}
+
+async function loadAttendance() {
+  const res = await fetch(`${API_URL}/attendance`);
+  const attendance = await res.json();
+  const tbody = document.querySelector('#attendanceTable tbody');
+  tbody.innerHTML = '';
+
+  attendance.forEach(a => {
+    const student = studentsCache.find(s => s.id === a.student_id);
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${a.id}</td>
+      <td>${student ? student.name : a.student_id}</td>
+      <td>${a.date}</td>
+      <td>${a.status}</td>`;
+    tbody.appendChild(row);
+    fadeInRow(row);
+  });
+}
+
+
+
+const toggleDark = () => {
+  document.body.classList.toggle("dark-mode");
+};
+
+
+.dark-mode .container {
+  background: rgba(0,0,0,0.55);
+}
+
+.dark-mode .card {
+  background: rgba(0,0,0,0.35);
+}
+
+.dark-mode .styled-table {
+  background: rgba(0,0,0,0.35);
+}
+

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Record System — Modern UI</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container" data-aos="fade-up">
+    <h1>Student Record System</h1>
+
+    <section id="students" data-aos="fade-right">
+      <h2>Add Student</h2>
+      <form id="studentForm" class="card">
+        <input type="text" name="name" placeholder="Name" required />
+        <input type="number" name="age" placeholder="Age" required />
+        <input type="text" name="student_class" placeholder="Class" required />
+        <input type="text" name="roll_number" placeholder="Roll Number" required />
+        <input type="text" name="course" placeholder="Course" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <button type="submit">Add Student</button>
+      </form>
+      <h2>All Students</h2>
+      <table id="studentsTable" class="styled-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Age</th><th>Class</th>
+            <th>Roll No</th><th>Course</th><th>Email</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="grades" data-aos="fade-left">
+      <h2>Add Grade</h2>
+      <form id="gradeForm" class="card">
+        <select name="student_id" required></select>
+        <input type="text" name="course" placeholder="Course" required />
+        <input type="number" name="marks" placeholder="Marks" required />
+        <button type="submit">Add Grade</button>
+      </form>
+      <h2>All Grades</h2>
+      <table id="gradesTable" class="styled-table">
+        <thead>
+          <tr><th>ID</th><th>Student</th><th>Course</th><th>Marks</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="attendance" data-aos="fade-right">
+      <h2>Mark Attendance</h2>
+      <form id="attendanceForm" class="card">
+        <select name="student_id" required></select>
+        <input type="date" name="date" required />
+        <select name="status" required>
+          <option value="">Select Status</option>
+          <option value="Present">Present</option>
+          <option value="Absent">Absent</option>
+        </select>
+        <button type="submit">Mark Attendance</button>
+      </form>
+      <h2>All Attendance</h2>
+      <table id="attendanceTable" class="styled-table">
+        <thead>
+          <tr><th>ID</th><th>Student</th><th>Date</th><th>Status</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+  <script src="app.js"></script>
+</body>
+</html>
